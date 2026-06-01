@@ -19,15 +19,13 @@ async function getCookies(): Promise<string> {
 	let cookies = await browser.cookies.getAll({ domain: domain, storeId: cookieStore });
 
 	// Filter out required cookies
-	cookies = cookies.filter(
-		(item) => item.name == 'auth_token' || item.name == 'ct0' || item.name == 'kdt' || item.name == 'twid',
-	);
+	cookies = cookies.filter((item) => item.name == 'auth_token' || item.name == 'ct0' || item.name == 'twid');
 
 	/** Stores the API-Key */
 	let key = '';
 
 	// If all required cookies are present
-	if (cookies.length == 4) {
+	if (cookies.length == 3) {
 		// Appending all cookies to a cookie string
 		for (const { name, value } of cookies) {
 			key += `${name}=${value};`;
