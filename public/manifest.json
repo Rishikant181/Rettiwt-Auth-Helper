@@ -1,7 +1,7 @@
 {
 	"manifest_version": 3,
 	"name": "Rettiwt-Auth Helper",
-	"version": "1.0.1",
+	"version": "1.0.2",
 	"description": "A browser extension for authenticating Rettiwt-API.",
 	"browser_specific_settings": {
 		"gecko": {
@@ -12,6 +12,7 @@
 	"host_permissions": ["*://x.com/*"],
 	"incognito": "spanning",
 	"background": {
+		"service_worker": "js/background.js",
 		"scripts": ["js/background.js"]
 	},
 	"action": {
